@@ -1,0 +1,37 @@
+name: Commit Hygiene
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  commit-hygiene:
+    name: commit hygiene (no AI attribution trailers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # House rule: no "Co-Authored-By"/"Generated with" AI attribution
+      # trailers in commit messages (see AGENTS.md). Coding agents
+      # (Claude Code, etc.) add these by default — this is the check
+      # that catches one slipping through review, not a substitute for
+      # telling the agent not to add it in the first place.
+      - name: check commit messages for AI attribution trailers
+        run: |
+          case "${{ github.event_name }}" in
+            pull_request) range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}" ;;
+            *) range="${{ github.event.before }}..${{ github.sha }}" ;;
+          esac
+          if ! git rev-parse "$range" >/dev/null 2>&1; then
+            range="${{ github.sha }}"
+          fi
+          bad=$(git log "$range" --format='%H %B---END---' \
+            | grep -iE 'co-authored-by:.*(claude|anthropic|openai|chatgpt|gpt-[0-9]|copilot|gemini)|generated (with|by).*(claude|anthropic|openai|chatgpt|copilot|gemini)' \
+            || true)
+          if [ -n "$bad" ]; then
+            echo "Commit(s) contain an AI attribution trailer — not allowed (see AGENTS.md):"
+            echo "$bad"
+            exit 1
+          fi

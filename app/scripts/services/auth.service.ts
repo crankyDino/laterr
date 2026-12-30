@@ -8,8 +8,6 @@ const COLLECTION_USERS = "users";
  * Save auth state to Chrome storage whenever it changes
  */
 pb.authStore.onChange(() => {
-  console.log("on changing:", pb.authStore.token);
-
   // TO-DO: use ephemeral store...eventually
   chrome.storage.local.set({
     laterr_auth: {

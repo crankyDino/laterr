@@ -92,12 +92,7 @@ function validateAllFormGroups(form: HTMLFormElement) {
         return false;
     }
 
-    formGroups.forEach((group) => {
-        if (!validateFormGroup(group)) {
-            return false;
-        }
-        return true;
-    });
+    return formGroups.every((group) => validateFormGroup(group));
 }
 
 /**
