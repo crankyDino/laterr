@@ -17,7 +17,7 @@ async function submit() {
         case "signup":
             signup(txtEmail.value, txtPassword.value, txtUsername.value)
             break;
-        default:
+        default: {
             if (await login(txtEmail.value, txtPassword.value)) {
                 chrome.action.setPopup({ popup: 'pages/popup/popup.html' });
                 window.location.href = '../popup/popup.html';
@@ -32,6 +32,7 @@ async function submit() {
             }, 8000)
 
             break;
+        }
     }
 }
 
@@ -75,5 +76,6 @@ function btn_signup_handler() {
         goHome();
     })
     btn_signup.onclick = btn_signup_handler
-    validateForm(form, btn_submit.onclick = submit)
+    btn_submit.onclick = submit
+    validateForm(form, submit)
 })();

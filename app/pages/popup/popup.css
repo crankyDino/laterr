@@ -54,7 +54,7 @@ body {
 .title {
     font-size: 4.8rem;
     color: var(--yellow-green);
-    font-family: "Bolas";
+    font-family: "Bolas", sans-serif;
     margin: 0;
 }
 
@@ -167,7 +167,7 @@ body {
 .bookmark__title {
     /* border-bottom: solid 1px #ffffff2e; */
     margin-top: 0;
-    font-family: 'Connection';
+    font-family: 'Connection', serif;
     color: whitesmoke;
     padding-bottom: .6em;
     letter-spacing: 2px;
@@ -175,8 +175,6 @@ body {
 
 .bookmark__name {
     margin: auto;
-    font-size: 1rem;
-    font-weight: 600;
     color: var(--yellow-green);
     width: 100%;
     font-weight: bolder;

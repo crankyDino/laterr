@@ -40,16 +40,11 @@ function addContent(content: Array<IBookmark>) {
     placeholder.hidden = true;
 
     content.forEach(c => {
-        console.log('dang');
-        console.log(c);
-
-        bookmarkContainer[0]!.querySelectorAll(".bookmark").forEach((x) => x.remove());
+        bookmarkContainer[0]!.querySelectorAll(".bookmark").forEach((x) => { x.remove(); });
 
         const marks = content.sort((x: IBookmark, y: IBookmark) => new Date(y?.last_visited).getTime() - new Date(x?.last_visited).getTime());
 
         // if(localOnly ){marks = }
-
-        console.log(marks);
 
         marks.forEach((bookmark: IBookmark) => {
             const bookmarkTemplate = document.createElement("div");
@@ -118,8 +113,6 @@ function saveBookmark(currentTab: { url: string, title: string }) {
     }
 
     createBookmarkPayload(unsavedBookmarkInput.value, currentTab.url).then(res => {
-        console.log("thang thang");
-        console.log(res);
         createBookmark(res).finally(() => { loadBookmarks(); })
         unsavedBookmark.remove();
     })
@@ -135,7 +128,7 @@ function saveBookmark(currentTab: { url: string, title: string }) {
 function deleteBookmark(bookmark: IBookmark) {
     if (localOnly) {
         chrome.storage.local.get("bookmarks", (bm) => {
-            console.log(delete bm.bookmarks[bookmark.id]);
+            delete bm.bookmarks[bookmark.id];
             chrome.storage.local.set({ bookmarks: bm.bookmarks });
             loadBookmarks();
         })

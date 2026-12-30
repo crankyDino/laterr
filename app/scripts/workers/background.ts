@@ -4,8 +4,6 @@
 
 
 chrome.tabs.onUpdated.addListener((tabId, tab) => {
-    console.log("On Tab Update");
-
     chrome.storage.local.set({ currentTab: tab.url })
 
     // const queryParameters = tab.url.split("?")[1];
@@ -18,13 +16,10 @@ chrome.tabs.onUpdated.addListener((tabId, tab) => {
 });
 
 chrome.runtime.onStartup.addListener(() => {
-    console.log("I'm here in the background statuping here");
-
 
 });
 
 chrome.runtime.onInstalled.addListener(() => {
-    console.log("I'm here in the background installing here");
     // isAuthenticated().then(res => {
     //     console.log("brooooo");
     //     console.log(res);
@@ -36,8 +31,6 @@ chrome.runtime.onInstalled.addListener(() => {
 
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    console.log("Message received:", message);
-
     if (message.type === "TEST") {
         sendResponse({ status: "Background script is active!" });
     }
@@ -45,7 +38,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 
 chrome.windows.onFocusChanged.addListener(() => {
-    console.log("On window Update");
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
         if (tabs.length > 0) {
             //update current url to current tab
