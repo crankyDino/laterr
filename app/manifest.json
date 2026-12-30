@@ -1,6 +1,6 @@
 {
   "name": "Laterr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "manifest_version": 3,
   "description": "Now you can finally read it laterr",
   "permissions": ["storage", "tabs"],
